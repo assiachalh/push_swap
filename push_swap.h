@@ -14,7 +14,6 @@
 # define PUSH_SWAP_H
 
 # include <limits.h>
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -28,8 +27,8 @@ char	**ft_split(char const *s, char c);
 int		update_atoi(const char *str);
 char	*ft_strjoin(char *s1, char *s2);
 size_t	ft_strlen(const char *str);
-void	check_arguments(char *av);
-void	check_double(t_list **a);
+int		check_arguments(char *av);
+int		check_double(t_list **a);
 void	sa(t_list **lst);
 void	sb(t_list **lst);
 void	ss(t_list **lst, t_list **tls);
@@ -58,14 +57,13 @@ void	reverse_rotate(t_list **stack);
 void	rotate(t_list **stack);
 void	swap(t_list **stack);
 void	check_errors(void);
-void	range_update(int *s, int *e, int offset, int max);
 void	sort_two(t_list **a);
 void	sort_three(t_list **a);
 void	sort_four_five(t_list **a, t_list **b);
 void	sort_small(t_list **a, t_list **b);
-void	check_digits(char *str);
+int		check_digits(char *str);
 void	push_chunks(t_list **a, t_list **b, int *tab, int size);
 void	push_back_sorted(t_list **a, t_list **b);
-void    free_stack(t_list **stack);
+void	free_stack(t_list **stack);
 void	ft_free(char **result);
 #endif

@@ -6,7 +6,7 @@
 /*   By: aschalh <aschalh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 22:20:22 by aschalh           #+#    #+#             */
-/*   Updated: 2025/04/10 22:25:13 by aschalh          ###   ########.fr       */
+/*   Updated: 2025/04/11 22:24:54 by aschalh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,12 @@
 
 void	push_chunks(t_list **a, t_list **b, int *tab, int size)
 {
-	int	chunk_size = 30;
-	int	i = 0;
+	int	chunk_size;
+	int	i;
 	int	current;
 
+	chunk_size = 30;
+	i = 0;
 	while (*a)
 	{
 		current = (*a)->content;

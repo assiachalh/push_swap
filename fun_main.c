@@ -41,15 +41,15 @@ void	add_node_last(t_list **lst, t_list *new)
 		*lst = new;
 }
 
-void	check_digits(char *str)
+int	check_digits(char *str)
 {
-	int		i;
-	int		has_digit;
+	int	i;
+	int	has_digit;
 
 	i = 0;
 	has_digit = 0;
 	if (str[0] == '\0')
-		check_errors();
+		return (1);
 	while (str[i])
 	{
 		if (str[i] >= '0' && str[i] <= '9')
@@ -60,36 +60,52 @@ void	check_digits(char *str)
 		i++;
 	}
 	if (!has_digit)
-		check_errors();
+		return (1);
+	return (0);
+}
+
+static char	*process_arg(char *k, char *arg)
+{
+	char	*temp;
+
+	if (check_digits(arg) != 0)
+	{
+		free(k);
+		return (NULL);
+	}
+	temp = ft_strjoin(k, arg);
+	if (!temp)
+	{
+		free(k);
+		return (NULL);
+	}
+	return (temp);
 }
 
 char	*join(char **av)
 {
 	char	*k;
 	int		i;
+	char	*temp;
 
-	i = 1;
 	k = NULL;
+	i = 1;
 	while (av[i])
 	{
-		check_digits(av[i]);
-		k = ft_strjoin(k, av[i]);
-		k = ft_strjoin(k, " ");
+		k = process_arg(k, av[i]);
+		if (!k)
+			return (NULL);
+		if (av[i + 1])
+		{
+			temp = ft_strjoin(k, " ");
+			if (!temp)
+			{
+				free(k);
+				return (NULL);
+			}
+			k = temp;
+		}
 		i++;
 	}
 	return (k);
-}
-
-int	wach_mertba(t_list **lst)
-{
-	t_list	*current;
-
-	current = *lst;
-	while (current && current->next)
-	{
-		if (current->content > current->next->content)
-			return (0);
-		current = current->next;
-	}
-	return (1);
 }

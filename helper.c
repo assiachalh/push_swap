@@ -50,24 +50,20 @@ char	*ft_strjoin(char *s1, char *s2)
 	int		j;
 	char	*arr;
 
-	i = -1;
-	j = 0;
 	if (!s2)
 		return (NULL);
 	if (!s1)
 		return (ft_strdup(s2));
 	arr = malloc((ft_strlen(s1) + ft_strlen(s2) + 1));
-	if (!(arr))
+	if (!arr)
 		return (NULL);
+	i = -1;
+	j = -1;
 	while (s1[++i])
 		arr[i] = s1[i];
-	while (s2[j])
-	{
-		arr[i] = s2[j];
-		i++;
-		j++;
-	}
-	arr[i] = '\0';
+	while (s2[++j])
+		arr[i + j] = s2[j];
+	arr[i + j] = '\0';
 	free(s1);
 	return (arr);
 }

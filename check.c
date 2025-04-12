@@ -28,44 +28,60 @@ int	ft_isdigit(int c)
 	return (0);
 }
 
-void	check_double(t_list **a)
+int	wach_mertba(t_list **lst)
 {
 	t_list	*current;
-	t_list	*scanner;
+
+	current = *lst;
+	while (current && current->next)
+	{
+		if (current->content > current->next->content)
+			return (0);
+		current = current->next;
+	}
+	return (1);
+}
+
+int	check_double(t_list **a)
+{
+	t_list	*current;
+	t_list	*checker;
 
 	current = *a;
 	while (current)
 	{
-		scanner = current->next;
-		while (scanner)
+		checker = current->next;
+		while (checker)
 		{
-			if (scanner->content == current->content)
-				check_errors();
-			scanner = scanner->next;
+			if (current->content == checker->content)
+				return (1);
+			checker = checker->next;
 		}
 		current = current->next;
 	}
+	return (0);
 }
 
-void	check_arguments(char *av)
+int	check_arguments(char *av)
 {
 	int		i;
 	char	c;
 	char	next;
 
 	if (!av || ft_strlen(av) == 0)
-		check_errors();
+		return (1);
 	i = 0;
 	while (av[i])
 	{
 		c = av[i];
 		next = av[i + 1];
 		if (ft_isdigit(c) && (next == '+' || next == '-'))
-			check_errors();
+			return (1);
 		if ((c == '+' || c == '-') && !ft_isdigit(next))
-			check_errors();
+			return (1);
 		if (!(ft_isdigit(c) || c == ' ' || c == '+' || c == '-'))
-			check_errors();
+			return (1);
 		i++;
 	}
+	return (0);
 }
